@@ -1788,3 +1788,76 @@ a.stat-card:hover {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+/* ---------- Scrollbars ---------- */
+/* WebKit / Blink (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 110, 102, 0.32);
+  border-radius: 999px;
+  /* transparent border = visual padding around the thumb */
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  min-height: 40px;
+  transition: background-color 0.2s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(15, 110, 102, 0.55);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--brand);
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* page-level scrollbar: soft track so it reads as part of the UI */
+html::-webkit-scrollbar-track {
+  background: #eef2f1;
+}
+html::-webkit-scrollbar-thumb {
+  border-color: #eef2f1;
+}
+/* thinner scrollbars inside small scroll areas (menus, lists, tables) */
+.dropdown-menu ::-webkit-scrollbar,
+.notif-list::-webkit-scrollbar,
+.app-select-options::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+/* dark sidebar */
+.app-sidebar ::-webkit-scrollbar-thumb,
+.app-sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+.app-sidebar ::-webkit-scrollbar-thumb:hover,
+.app-sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+/* Firefox (no ::-webkit-scrollbar support) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 110, 102, 0.35) transparent;
+  }
+  html {
+    scrollbar-color: rgba(15, 110, 102, 0.35) #eef2f1;
+  }
+  .app-sidebar,
+  .app-sidebar * {
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+}
