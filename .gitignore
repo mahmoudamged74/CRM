@@ -1,0 +1,19 @@
+# dependencies & build
+node_modules
+dist
+
+# local env files (.env.development is committed: it only enables the fake API)
+.env
+.env.local
+.env.*.local
+
+# logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# editor / tools
+.vscode/*
+!.vscode/extensions.json
+.idea
+.playwright-mcp
