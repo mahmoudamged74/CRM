@@ -424,6 +424,8 @@ body {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  /* safety net: never let a stray element create horizontal page scroll (clip keeps the sticky topbar working) */
+  overflow-x: clip;
 }
 
 /* ---------- Topbar ---------- */
@@ -1488,6 +1490,28 @@ a.stat-card:hover {
 .calendar-card .fc .fc-daygrid-day-number {
   color: var(--ink);
   text-decoration: none;
+}
+/* FullCalendar hides the list-view header for screen readers with `left: -10000px`;
+   in RTL that side is scrollable and made the page ~10,000px wide on mobile.
+   Use a direction-agnostic visually-hidden pattern instead. */
+.fc .fc-list-table thead {
+  position: absolute !important;
+  left: auto !important;
+  inset-inline-start: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+.calendar-card .fc .fc-list-day-cushion a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.calendar-card .fc .fc-list-day-cushion {
+  background: #f6f9f8;
 }
 .calendar-card .fc .fc-event {
   cursor: pointer;
