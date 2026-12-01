@@ -38,7 +38,14 @@ VITE_API_BASE_URL=https://api.example.com/api
 VITE_USE_MOCK_API=false
 ```
 
-To build a demo that runs on the fake API, set `VITE_USE_MOCK_API=true` in `.env.production`.
+`.env.production` is committed with `VITE_USE_MOCK_API=true`, so the deployed site runs as a demo on the fake API.
+When the backend is live, change it, or set the same variables under **Environment Variables** in Vercel (those take precedence).
+
+## Deploy (Vercel)
+
+1. On Vercel, import the GitHub repo. The framework is detected as **Vite**.
+2. Leave the defaults: the build command is `npm run build` and the output folder is `dist`.
+3. `vercel.json` sends every route to `index.html`, so refreshing a page like `/clients/123` works.
 
 The full contract for the backend team: **[docs/API_CONTRACT.md](docs/API_CONTRACT.md)**.
 
