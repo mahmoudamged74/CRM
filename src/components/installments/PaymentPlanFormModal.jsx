@@ -8,6 +8,7 @@ import { getErrorMessage, getFieldErrors } from '@/api/client'
 import { PAYMENT_METHODS, PAYMENT_METHOD_ICON, PLAN_FREQUENCIES } from '@/utils/constants'
 import AppSelect from '@/components/common/AppSelect'
 import RiyalSign from '@/components/common/RiyalSign'
+import DatePicker from '@/components/common/DatePicker'
 import { formatDate, formatMoney } from '@/utils/format'
 import { errorText } from '@/utils/forms'
 import { generateSchedule, round2 } from '@/utils/installments'
@@ -107,7 +108,7 @@ export default function PaymentPlanFormModal({ show, onHide, clientId, onSaved }
             </Col>
             <Col sm={6}>
               <Form.Label>{t('installments.fields.startDate')}</Form.Label>
-              <Form.Control type="date" value={v.startDate} onChange={set('startDate')} isInvalid={!!err('startDate')} />
+              <DatePicker value={v.startDate} onChange={(d) => setV((s) => ({ ...s, startDate: d }))} isInvalid={!!err('startDate')} />
               <Form.Text>{t('installments.startDateHint')}</Form.Text>
             </Col>
             <Col sm={6}>
@@ -154,7 +155,7 @@ export default function PaymentPlanFormModal({ show, onHide, clientId, onSaved }
                 </Col>
                 <Col sm={4}>
                   <Form.Label>{t('installments.fields.firstDueDate')}</Form.Label>
-                  <Form.Control type="date" value={v.firstDueDate} onChange={set('firstDueDate')} isInvalid={!!err('firstDueDate')} />
+                  <DatePicker value={v.firstDueDate} onChange={(d) => setV((s) => ({ ...s, firstDueDate: d }))} isInvalid={!!err('firstDueDate')} />
                 </Col>
               </>
             )}

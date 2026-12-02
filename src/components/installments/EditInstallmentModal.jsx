@@ -5,6 +5,7 @@ import { toast } from 'react-toastify'
 import { installmentsApi } from '@/api'
 import { getErrorMessage, getFieldErrors } from '@/api/client'
 import { errorText } from '@/utils/forms'
+import DatePicker from '@/components/common/DatePicker'
 
 /** Change the due date / amount of a single installment. */
 export default function EditInstallmentModal({ show, onHide, installment, onSaved }) {
@@ -53,7 +54,7 @@ export default function EditInstallmentModal({ show, onHide, installment, onSave
         <Modal.Body>
           <Form.Group className="mb-3">
             <Form.Label>{t('installments.fields.dueDate')}</Form.Label>
-            <Form.Control type="date" value={v.dueDate} onChange={(e) => setV({ ...v, dueDate: e.target.value })} isInvalid={!!errors.dueDate} />
+            <DatePicker value={v.dueDate} onChange={(d) => setV((s) => ({ ...s, dueDate: d }))} isInvalid={!!errors.dueDate} />
           </Form.Group>
           <Form.Group>
             <Form.Label>{t('installments.fields.amount')}</Form.Label>

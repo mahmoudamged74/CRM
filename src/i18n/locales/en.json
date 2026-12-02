@@ -513,5 +513,30 @@
     "title": "Page not found",
     "text": "This link is wrong or the page has moved.",
     "back": "Back to dashboard"
+  },
+  "datepicker": {
+    "selectDate": "Select date",
+    "selectDateTime": "Select date & time",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "nextWeek": "In a week",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "time": "Time",
+    "hour": "Hour",
+    "minute": "Minutes",
+    "am": "AM",
+    "pm": "PM",
+    "clear": "Clear",
+    "done": "Done",
+    "weekdays": [
+      "Su",
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa"
+    ]
   }
 }

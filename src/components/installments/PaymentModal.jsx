@@ -8,6 +8,7 @@ import { getErrorMessage, getFieldErrors } from '@/api/client'
 import { PAYMENT_METHODS, PAYMENT_METHOD_ICON } from '@/utils/constants'
 import AppSelect from '@/components/common/AppSelect'
 import RiyalSign from '@/components/common/RiyalSign'
+import DatePicker from '@/components/common/DatePicker'
 import { formatDate, formatMoney } from '@/utils/format'
 import { errorText } from '@/utils/forms'
 
@@ -85,7 +86,7 @@ export default function PaymentModal({ show, onHide, installment, clientName, on
             </Col>
             <Col sm={6}>
               <Form.Label>{t('installments.fields.paidAt')}</Form.Label>
-              <Form.Control type="date" value={v.paidAt} onChange={set('paidAt')} isInvalid={!!err('paidAt')} />
+              <DatePicker value={v.paidAt} onChange={(d) => setV((s) => ({ ...s, paidAt: d }))} isInvalid={!!err('paidAt')} align="end" />
             </Col>
             <Col sm={6}>
               <Form.Label>{t('installments.fields.method')}</Form.Label>

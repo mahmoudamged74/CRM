@@ -2,6 +2,7 @@ import { Col, Form, Row } from 'react-bootstrap'
 import { useTranslation } from 'react-i18next'
 import { TASK_TYPES, TASK_TYPE_ICON } from '@/utils/constants'
 import AppSelect from '@/components/common/AppSelect'
+import DatePicker from '@/components/common/DatePicker'
 import { errorText } from '@/utils/forms'
 import UserSelect from '@/components/common/UserSelect'
 
@@ -36,8 +37,8 @@ export default function TaskFields({ values, onChange, errors = {}, prefix = '',
       </Col>
       <Col sm={6}>
         <Form.Label>{t('tasks.fields.dueAt')}</Form.Label>
-        <Form.Control type="datetime-local" value={values.dueAt} onChange={set('dueAt')} isInvalid={!!err('dueAt')} />
-        <Form.Control.Feedback type="invalid">{err('dueAt')}</Form.Control.Feedback>
+        <DatePicker mode="datetime" value={values.dueAt} onChange={set('dueAt')} isInvalid={!!err('dueAt')} />
+        {err('dueAt') && <div className="invalid-feedback d-block">{err('dueAt')}</div>}
       </Col>
       <Col sm={compact ? 12 : 6}>
         <Form.Label>{t('tasks.fields.assignedTo')}</Form.Label>
