@@ -1861,3 +1861,49 @@ html::-webkit-scrollbar-thumb {
     scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
   }
 }
+
+/* ---------- Error boundary screen ---------- */
+.error-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+.error-screen.full {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+.error-card {
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 2.25rem 1.75rem;
+  box-shadow: var(--shadow-md);
+}
+.error-card h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
+.error-card p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.error-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: #fdecea;
+  color: #c0392b;
+}
+.error-icon.update {
+  background: var(--brand-50);
+  color: var(--brand);
+}

@@ -1,21 +1,12 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ProtectedRoute, AdminRoute, GuestRoute } from './guards'
+import {
+  LoginPage, DashboardPage, ClientsPage, ClientFormPage, ClientDetailsPage, CalendarPage,
+  TasksPage, InstallmentsPage, NotificationsPage, UsersPage, ProfilePage, NotFoundPage,
+} from './pages'
 import AppLayout from '@/components/layout/AppLayout'
 import FullPageLoader from '@/components/common/FullPageLoader'
-
-const LoginPage = lazy(() => import('@/pages/auth/LoginPage'))
-const DashboardPage = lazy(() => import('@/pages/dashboard/DashboardPage'))
-const ClientsPage = lazy(() => import('@/pages/clients/ClientsPage'))
-const ClientFormPage = lazy(() => import('@/pages/clients/ClientFormPage'))
-const ClientDetailsPage = lazy(() => import('@/pages/clients/ClientDetailsPage'))
-const CalendarPage = lazy(() => import('@/pages/calendar/CalendarPage'))
-const TasksPage = lazy(() => import('@/pages/tasks/TasksPage'))
-const InstallmentsPage = lazy(() => import('@/pages/installments/InstallmentsPage'))
-const NotificationsPage = lazy(() => import('@/pages/notifications/NotificationsPage'))
-const UsersPage = lazy(() => import('@/pages/users/UsersPage'))
-const ProfilePage = lazy(() => import('@/pages/profile/ProfilePage'))
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 export default function AppRoutes() {
   return (

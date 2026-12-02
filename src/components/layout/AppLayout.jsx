@@ -3,6 +3,8 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 import Loader from '@/components/common/Loader'
+import ErrorBoundary from '@/components/common/ErrorBoundary'
+import { APP_PAGES } from '@/routes/pages'
 import { tasksApi } from '@/api'
 import { STORAGE_KEYS } from '@/utils/constants'
 
@@ -22,6 +24,18 @@ export default function AppLayout() {
       .then((res) => setTaskCounts(res.data))
       .catch(() => {})
   }, [location.pathname])
+
+  // Preload every page chunk in the background once signed in: navigation becomes instant
+  // and the open tab keeps working even if a new version is deployed meanwhile.
+  useEffect(() => {
+    const preload = () => APP_PAGES.forEach((page) => page.preload())
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preload, { timeout: 3000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const timer = setTimeout(preload, 1500)
+    return () => clearTimeout(timer)
+  }, [])
 
   const toggleSidebar = useCallback(() => {
     if (window.matchMedia(DESKTOP).matches) {
@@ -46,9 +60,11 @@ export default function AppLayout() {
       <div className="app-main">
         <Topbar onToggleSidebar={toggleSidebar} collapsed={collapsed} />
         <main className="app-content">
-          <Suspense fallback={<Loader />}>
-            <Outlet />
-          </Suspense>
+          <ErrorBoundary resetKey={location.pathname}>
+            <Suspense fallback={<Loader className="py-5 my-5" />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
     </div>

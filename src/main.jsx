@@ -14,6 +14,13 @@ import 'react-toastify/dist/ReactToastify.css'
 import '@/styles/app.css'
 import '@/styles/riyal'
 import App from './App'
+import { isChunkLoadError, reloadForNewVersion } from './routes/lazyPage'
+
+// Vite fires this when a preloaded chunk/CSS of a lazy page fails (usually a new deploy):
+// reload once to get the latest version instead of breaking the page.
+window.addEventListener('vite:preloadError', (event) => {
+  if (reloadForNewVersion()) event.preventDefault()
+})
 
 async function enableMocking() {
   // Clean up the MSW service worker registered by older builds (not used anymore)
@@ -28,10 +35,18 @@ async function enableMocking() {
   http.defaults.adapter = mockAdapter
 }
 
-enableMocking().then(() => {
+function render() {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <App />
     </StrictMode>,
   )
-})
+}
+
+enableMocking()
+  .catch((error) => {
+    // never leave a blank page: reload for a new version, otherwise render anyway
+    if (isChunkLoadError(error) && reloadForNewVersion()) return new Promise(() => {})
+    console.error('[mock api] failed to start', error)
+  })
+  .then(render)
