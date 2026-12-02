@@ -127,7 +127,7 @@ export default function PaymentPlanFormModal({ show, onHide, clientId, onSaved }
                   {v.downPaymentPaid && (
                     <AppSelect
                       size="sm"
-                      style={{ width: 170 }}
+                      style={{ width: '10.625rem' }}
                       value={v.downPaymentMethod}
                       onChange={(m) => setV((s) => ({ ...s, downPaymentMethod: m }))}
                       options={PAYMENT_METHODS.map((m) => ({ value: m, label: t(`installments.methods.${m}`), icon: PAYMENT_METHOD_ICON[m] }))}
@@ -172,7 +172,7 @@ export default function PaymentPlanFormModal({ show, onHide, clientId, onSaved }
                 <i className="bi bi-table me-1" />
                 {t('installments.schedulePreview')}
               </div>
-              <div className="border rounded-3 overflow-auto" style={{ maxHeight: 240 }}>
+              <div className="border rounded-3 overflow-auto" style={{ maxHeight: '15rem' }}>
                 <Table size="sm" className="mb-0">
                   <thead>
                     <tr>

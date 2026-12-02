@@ -31,7 +31,7 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div style={{ maxWidth: 820 }} className="mx-auto">
+    <div style={{ maxWidth: '51.25rem' }} className="mx-auto">
       <PageHeader
         icon="bell"
         title={t('notifications.title')}

@@ -38,7 +38,7 @@ export default function ClientFormPage() {
   const back = isEdit ? `/clients/${id}` : '/clients'
 
   return (
-    <div style={{ maxWidth: 960 }} className="mx-auto">
+    <div style={{ maxWidth: '60rem' }} className="mx-auto">
       <PageHeader icon={isEdit ? 'pencil-square' : 'person-plus'} title={isEdit ? t('clients.edit') : t('clients.add')}>
         <Link to={back} className="small text-decoration-none d-inline-block mb-2">
           <i className="bi bi-arrow-left flip-rtl d-inline-block me-1" />

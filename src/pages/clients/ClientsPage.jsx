@@ -191,7 +191,7 @@ export default function ClientsPage() {
                           <span className={c.nextFollowUp.isOverdue ? 'text-danger' : ''} title={formatDateTime(c.nextFollowUp.dueAt)}>
                             <i className="bi bi-alarm me-1" />
                             {fromNow(c.nextFollowUp.dueAt)}
-                            <div className="text-muted-2 text-truncate" style={{ maxWidth: 220 }}>{c.nextFollowUp.title}</div>
+                            <div className="text-muted-2 text-truncate" style={{ maxWidth: '13.75rem' }}>{c.nextFollowUp.title}</div>
                           </span>
                         ) : (
                           <span className="text-muted-2">—</span>

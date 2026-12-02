@@ -28,7 +28,7 @@ export default function ConfirmModal({
   return (
     <Modal show={show} onHide={busy ? undefined : onHide} centered size="sm">
       <Modal.Body className="p-4 text-center">
-        <div className={`type-icon mx-auto mb-3 ${variant === 'danger' ? 'danger' : ''}`} style={{ width: 48, height: 48 }}>
+        <div className={`type-icon mx-auto mb-3 ${variant === 'danger' ? 'danger' : ''}`} style={{ width: '3rem', height: '3rem' }}>
           <i className={`bi ${variant === 'danger' ? 'bi-trash3' : 'bi-question-lg'} fs-5`} />
         </div>
         <h6 className="fw-semibold">{title || t('common.areYouSure')}</h6>

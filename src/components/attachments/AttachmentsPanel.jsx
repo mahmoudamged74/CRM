@@ -121,7 +121,7 @@ export default function AttachmentsPanel({ clientId, onChanged }) {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
-              {progress !== null && <ProgressBar now={progress} className="mb-3" style={{ height: 6 }} />}
+              {progress !== null && <ProgressBar now={progress} className="mb-3" style={{ height: '0.375rem' }} />}
               <Button onClick={upload} disabled={progress !== null}>
                 <i className="bi bi-upload me-1" />
                 {t('attachments.upload')}

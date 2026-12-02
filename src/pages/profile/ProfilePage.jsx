@@ -56,7 +56,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div style={{ maxWidth: 820 }} className="mx-auto">
+    <div style={{ maxWidth: '51.25rem' }} className="mx-auto">
       <PageHeader icon="person-circle" title={t('profile.title')} subtitle={user.email} />
       <Card className="mb-4">
         <Card.Body className="d-flex align-items-center gap-3">

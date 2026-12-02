@@ -80,7 +80,7 @@ export default function CompleteTaskModal({ show, onHide, task, onDone }) {
               autoFocus
             />
           </Form.Group>
-          <Form.Group className="mb-3" style={{ maxWidth: 260 }}>
+          <Form.Group className="mb-3" style={{ maxWidth: '16.25rem' }}>
             <Form.Label>{t('notes.fields.type')}</Form.Label>
             <AppSelect
               value={noteType}

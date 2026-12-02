@@ -62,7 +62,7 @@ function TaskRow({ task, showClient, onComplete, onEdit, onCancel, onDelete, isA
             {t('tasks.done')}
           </Button>
           <Dropdown align="end">
-            <Dropdown.Toggle as="button" className="icon-btn" style={{ width: 32, height: 32 }} aria-label={t('common.actions')}>
+            <Dropdown.Toggle as="button" className="icon-btn" style={{ width: '2rem', height: '2rem' }} aria-label={t('common.actions')}>
               <i className="bi bi-three-dots-vertical" />
             </Dropdown.Toggle>
             <Dropdown.Menu>
@@ -89,7 +89,7 @@ function TaskRow({ task, showClient, onComplete, onEdit, onCancel, onDelete, isA
         </div>
       )}
       {!pending && isAdmin && (
-        <button type="button" className="icon-btn text-danger" style={{ width: 32, height: 32 }} onClick={() => onDelete(task)}>
+        <button type="button" className="icon-btn text-danger" style={{ width: '2rem', height: '2rem' }} onClick={() => onDelete(task)}>
           <i className="bi bi-trash3 fs-6" />
         </button>
       )}

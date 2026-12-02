@@ -161,7 +161,7 @@ export default function CalendarPage() {
             ]}
           />
           {isAdmin && assignee !== 'me' && (
-            <UserSelect size="sm" style={{ width: 180 }} value={assignee} onChange={setAssignee} allowEmpty emptyLabel={t('calendar.allEmployees')} />
+            <UserSelect size="sm" style={{ width: '11.25rem' }} value={assignee} onChange={setAssignee} allowEmpty emptyLabel={t('calendar.allEmployees')} />
           )}
           <Form.Check
             inline

@@ -99,7 +99,7 @@ export default function PaymentPlanCard({ plan, clientName, onChanged }) {
                       </Button>
                     )}
                     <Dropdown align="end" className="d-inline-block ms-1">
-                      <Dropdown.Toggle as="button" className="icon-btn" style={{ width: 30, height: 30 }} aria-label={t('common.actions')}>
+                      <Dropdown.Toggle as="button" className="icon-btn" style={{ width: '1.875rem', height: '1.875rem' }} aria-label={t('common.actions')}>
                         <i className="bi bi-three-dots-vertical fs-6" />
                       </Dropdown.Toggle>
                       <Dropdown.Menu>

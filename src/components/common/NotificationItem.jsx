@@ -15,7 +15,7 @@ export default function NotificationItem({ n, onClick }) {
         <div className="small">{notificationText(t, n)}</div>
         <div className="small text-muted-2 mt-1">{fromNow(n.createdAt)}</div>
       </div>
-      {!n.isRead && <span className="mt-1 rounded-circle bg-primary flex-shrink-0" style={{ width: 8, height: 8 }} />}
+      {!n.isRead && <span className="mt-1 rounded-circle bg-primary flex-shrink-0" style={{ width: '0.5rem', height: '0.5rem' }} />}
     </div>
   )
 }
