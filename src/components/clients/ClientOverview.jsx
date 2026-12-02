@@ -2,6 +2,7 @@ import { Card, Col, Row } from 'react-bootstrap'
 import { useTranslation } from 'react-i18next'
 import { formatDateTime, whatsappLink } from '@/utils/format'
 import EmptyState from '@/components/common/EmptyState'
+import Avatar from '@/components/common/Avatar'
 
 function Info({ label, value, ltr }) {
   return (
@@ -63,7 +64,7 @@ export default function ClientOverview({ client }) {
             {client.contacts?.length ? (
               client.contacts.map((c) => (
                 <div key={c.id} className="list-row align-items-center">
-                  <span className="avatar">{c.name.trim()[0]}</span>
+                  <Avatar name={c.name} />
                   <div className="flex-fill min-w-0">
                     <div className="fw-semibold">{c.name}</div>
                     {c.position && <div className="small text-muted-2">{c.position}</div>}

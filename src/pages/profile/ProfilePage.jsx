@@ -60,7 +60,7 @@ export default function ProfilePage() {
       <PageHeader icon="person-circle" title={t('profile.title')} subtitle={user.email} />
       <Card className="mb-4">
         <Card.Body className="d-flex align-items-center gap-3">
-          <Avatar name={user.name} size="lg" />
+          <Avatar name={user.name} size="lg" tone="brand" />
           <div>
             <div className="fw-semibold fs-5">{user.name}</div>
             <div className="text-muted-2 small" dir="ltr" style={{ textAlign: 'start' }}>{user.email}</div>

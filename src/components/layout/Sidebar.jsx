@@ -76,7 +76,7 @@ export default function Sidebar({ show, onHide, collapsed, onToggleCollapse, tas
         <div className="sidebar-footer">
           <WithTooltip show={collapsed} label={user?.name}>
             <NavLink to="/profile" className="sidebar-user">
-              <Avatar name={user?.name} />
+              <Avatar name={user?.name} tone="gold" />
               <span className="sidebar-user-text">
                 <span className="sidebar-user-name">{user?.name}</span>
                 <span className="sidebar-user-role">{t(`users.roles.${user?.role}`)}</span>

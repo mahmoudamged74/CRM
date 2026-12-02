@@ -335,10 +335,6 @@ body {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
 }
-.sidebar-user .avatar {
-  background: rgba(245, 181, 68, 0.18);
-  color: var(--accent);
-}
 .sidebar-user-text {
   display: flex;
   flex-direction: column;
@@ -612,8 +608,6 @@ body {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 0.75rem;
-  background: linear-gradient(135deg, var(--brand), #23a596);
-  color: #fff;
 }
 .topbar-user-text {
   flex-direction: column;
@@ -661,8 +655,6 @@ body {
 }
 .user-menu-head .avatar {
   border-radius: 0.9rem;
-  background: linear-gradient(135deg, var(--brand), #23a596);
-  color: #fff;
 }
 .user-menu-body,
 .user-menu-foot {
@@ -957,28 +949,82 @@ a.stat-card:hover {
   color: var(--muted);
 }
 
+/* ---------- Avatar (vector silhouette) ---------- */
 .avatar {
+  --av-bg: #e3f2ef;
+  --av-fg: #0f6e66;
+  --av-bg-2: #d0e9e4;
+  position: relative;
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  font-weight: 600;
-  font-size: 0.8rem;
-  background: var(--brand-100);
-  color: var(--brand-700);
+  overflow: hidden;
   flex-shrink: 0;
+  color: var(--av-fg);
+  background: linear-gradient(160deg, var(--av-bg) 0%, var(--av-bg-2) 100%);
+  box-shadow: inset 0 0 0 1px rgba(16, 40, 36, 0.06);
 }
 .avatar.avatar-lg {
   width: 3.5rem;
   height: 3.5rem;
-  font-size: 1.1rem;
 }
+.avatar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.avatar-svg .avatar-head {
+  fill: currentColor;
+}
+.avatar-svg .avatar-body {
+  fill: currentColor;
+  opacity: 0.78;
+}
+/* company: rounded square + building */
 .avatar.company {
-  border-radius: 0.6rem;
-  background: #fdf1dc;
-  color: #94610b;
+  border-radius: 28%;
+  align-items: center;
+}
+.company-svg .avatar-body {
+  opacity: 0.55;
+}
+.company-svg .avatar-windows rect {
+  fill: var(--av-bg);
+}
+.company-svg .avatar-ground {
+  fill: currentColor;
+  opacity: 0.35;
+}
+
+/* soft tones (picked from the name) */
+.avatar-teal   { --av-bg: #e3f2ef; --av-bg-2: #cde8e2; --av-fg: #0f6e66; }
+.avatar-blue   { --av-bg: #e6effc; --av-bg-2: #d3e2f8; --av-fg: #2f5fb3; }
+.avatar-violet { --av-bg: #efeafb; --av-bg-2: #e0d6f6; --av-fg: #6346b0; }
+.avatar-amber  { --av-bg: #fdf3e0; --av-bg-2: #f8e4bd; --av-fg: #a8690c; }
+.avatar-rose   { --av-bg: #fcecef; --av-bg-2: #f6d7de; --av-fg: #b43c5a; }
+.avatar-sky    { --av-bg: #e4f5fb; --av-bg-2: #cdebf6; --av-fg: #1c7fa6; }
+.avatar-olive  { --av-bg: #eef3e3; --av-bg-2: #dde8c8; --av-fg: #5b7426; }
+.avatar-slate  { --av-bg: #edf0f3; --av-bg-2: #dce2e8; --av-fg: #4a5868; }
+
+/* signed-in user: brand gradient, white silhouette */
+.avatar-brand {
+  --av-bg: #0f6e66;
+  --av-fg: #ffffff;
+  background: linear-gradient(145deg, #14897e 0%, #0a4c47 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0.25rem 0.75rem -0.25rem rgba(15, 110, 102, 0.55);
+}
+.avatar-brand .avatar-body {
+  opacity: 0.85;
+}
+/* on the dark sidebar: gold silhouette */
+.avatar-gold {
+  --av-bg: rgba(245, 181, 68, 0.14);
+  --av-fg: #f5b544;
+  background: rgba(245, 181, 68, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(245, 181, 68, 0.22);
 }
 
 .list-row {

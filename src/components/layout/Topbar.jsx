@@ -36,7 +36,7 @@ function UserMenu() {
   return (
     <Dropdown align="end">
       <Dropdown.Toggle as="button" className="topbar-user" aria-label={t('nav.account')}>
-        <Avatar name={user?.name} />
+        <Avatar name={user?.name} tone="brand" />
         <span className="topbar-user-text d-none d-xl-flex">
           <span className="topbar-user-name">{user?.name}</span>
           <span className="topbar-user-role">{t(`users.roles.${user?.role}`)}</span>
@@ -45,7 +45,7 @@ function UserMenu() {
       </Dropdown.Toggle>
       <Dropdown.Menu className="user-menu">
         <div className="user-menu-head">
-          <Avatar name={user?.name} size="lg" />
+          <Avatar name={user?.name} size="lg" tone="brand" />
           <div className="min-w-0">
             <div className="fw-semibold text-truncate">{user?.name}</div>
             <div className="small text-muted-2 text-truncate" dir="ltr" style={{ textAlign: 'start' }}>
