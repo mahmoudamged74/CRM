@@ -14,7 +14,7 @@ export function buildSeed() {
   const admin = {
     id: id(),
     name: 'مدير النظام',
-    email: 'admin@wasl.app',
+    email: 'admin@crm.app',
     phone: '0500000001',
     role: 'admin',
     isActive: true,
@@ -25,7 +25,7 @@ export function buildSeed() {
   const sara = {
     id: id(),
     name: 'سارة علي',
-    email: 'sara@wasl.app',
+    email: 'sara@crm.app',
     phone: '0500000002',
     role: 'employee',
     isActive: true,
@@ -36,7 +36,7 @@ export function buildSeed() {
   const mohamed = {
     id: id(),
     name: 'محمد حسن',
-    email: 'mohamed@wasl.app',
+    email: 'mohamed@crm.app',
     phone: '0500000003',
     role: 'employee',
     isActive: true,

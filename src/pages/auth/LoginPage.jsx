@@ -8,8 +8,8 @@ import Logo, { LogoMark } from '@/components/common/Logo'
 
 const DEMO = import.meta.env.VITE_USE_MOCK_API === 'true'
 const DEMO_ACCOUNTS = [
-  { role: 'admin', icon: 'shield-check', email: 'admin@wasl.app', password: 'Admin@123' },
-  { role: 'employee', icon: 'person', email: 'sara@wasl.app', password: 'Employee@123' },
+  { role: 'admin', icon: 'shield-check', email: 'admin@crm.app', password: 'Admin@123' },
+  { role: 'employee', icon: 'person', email: 'sara@crm.app', password: 'Employee@123' },
 ]
 
 function AuthField({ id, label, icon, error, children, end }) {

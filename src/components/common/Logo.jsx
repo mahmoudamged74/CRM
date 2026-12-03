@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 /** `size` is given in design px (at a 16px root) and rendered in rem, so the logo follows the UI scale. */
 const rem = (px) => `${px / 16}rem`
 
-/** Wasl mark: two nodes (team & client) joined by an arc. */
+/** CRM mark: two nodes (team & client) joined by an arc. */
 export function LogoMark({ size = 34 }) {
   // unique id per instance: a shared id breaks when the first SVG is inside a hidden element
   const gradientId = `wasl-g-${useId().replace(/:/g, '')}`

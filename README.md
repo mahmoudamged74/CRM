@@ -1,4 +1,4 @@
-# وصل | Wasl CRM
+# CRM
 
 A CRM for managing clients (individuals and companies), interaction notes, follow-ups with reminders,
 a calendar, simple installment plans and attachments. Arabic (RTL, default) and English.
@@ -18,8 +18,8 @@ Demo accounts (fake API only):
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@wasl.app | Admin@123 |
-| Employee | sara@wasl.app | Employee@123 |
+| Admin | admin@crm.app | Admin@123 |
+| Employee | sara@crm.app | Employee@123 |
 
 To reset the fake data, run `__waslResetMock()` in the browser console.
 

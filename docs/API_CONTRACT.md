@@ -1,4 +1,4 @@
-# Wasl CRM — API Contract (v1.1)
+# CRM — API Contract (v1.1)
 
 This document lists **every endpoint the frontend calls**, with the exact request and response shapes,
 validation rules, error codes, permissions and background jobs the backend must implement.
@@ -150,7 +150,7 @@ There is **no public sign-up**. Only an admin creates accounts.
 ### 4.1 User
 ```json
 {
-  "id": "u2", "name": "سارة علي", "email": "sara@wasl.app", "phone": "0500000002",
+  "id": "u2", "name": "سارة علي", "email": "sara@crm.app", "phone": "0500000002",
   "role": "employee", "isActive": true,
   "lastLoginAt": "2026-12-01T06:00:00.000Z", "createdAt": "2026-10-01T06:00:00.000Z"
 }
