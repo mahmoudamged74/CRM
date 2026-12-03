@@ -428,8 +428,24 @@ Each item is an Installment **plus** `client: ClientRef` and `plan: { id, title 
 `meta.totalAmount` = sum of `remainingAmount` (or of `paidAmount` when scope = paid).
 
 ### `PATCH /installments/:id`
-`{ amount, dueDate }` partial. `amount` must be > 0 and ≥ paidAmount (`less_than_paid`).
-After changing amount, recalculate `plan.totalAmount = Σ installment amounts`. → Installment (with refs)
+`{ amount, dueDate, note }` partial. `amount` must be > 0 and ≥ paidAmount (`less_than_paid`).
+Then **sync the plan** (see below). → Installment (with refs)
+
+### `POST /payment-plans/:id/installments`: add a payment to an existing plan
+Body `{ amount*, dueDate*, note }`. `amount > 0` (`positive`), valid `dueDate` (`invalid_date`), max 120 installments per plan.
+Works for both `auto` and `manual` plans. Then **sync the plan**. → `201 PaymentPlan` (full, with installments)
+
+### `DELETE /installments/:id`: remove a payment (**admin**)
+- 409 `INSTALLMENT_HAS_PAYMENTS` if the installment has any recorded payment (`paidAmount > 0`)
+- 409 `PLAN_NEEDS_INSTALLMENT` if it's the plan's last installment
+
+Then **sync the plan**. → `204`
+
+**Sync the plan** after any add, remove or edit of an installment:
+- `plan.totalAmount = Σ installment amounts`.
+- Regular installments are renumbered 1..N by `dueDate` (the down payment stays #0).
+- `plan.installmentsCount = N`.
+- For `manual` plans, `startDate` = `firstDueDate` = the earliest due date.
 
 ### `POST /installments/:id/payments`
 `{ amount*, paidAt* (YYYY-MM-DD), method*, note }` — partial payments allowed.
@@ -586,8 +602,10 @@ GET    /clients/:id/payment-plans
 POST   /clients/:id/payment-plans
 PATCH  /payment-plans/:id
 DELETE /payment-plans/:id          (admin)
+POST   /payment-plans/:id/installments
 GET    /installments
 PATCH  /installments/:id
+DELETE /installments/:id           (admin)
 POST   /installments/:id/payments
 DELETE /payments/:id               (admin)
 

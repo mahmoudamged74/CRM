@@ -60,11 +60,13 @@ export const plansApi = {
   create: (clientId, payload) => unwrap(http.post(`/clients/${clientId}/payment-plans`, payload)),
   update: (id, payload) => unwrap(http.patch(`/payment-plans/${id}`, payload)),
   remove: (id) => unwrap(http.delete(`/payment-plans/${id}`)),
+  addInstallment: (id, payload) => unwrap(http.post(`/payment-plans/${id}/installments`, payload)),
 }
 
 export const installmentsApi = {
   list: (params) => unwrap(http.get('/installments', { params })),
   update: (id, payload) => unwrap(http.patch(`/installments/${id}`, payload)),
+  remove: (id) => unwrap(http.delete(`/installments/${id}`)),
   pay: (id, payload) => unwrap(http.post(`/installments/${id}/payments`, payload)),
   removePayment: (paymentId) => unwrap(http.delete(`/payments/${paymentId}`)),
 }

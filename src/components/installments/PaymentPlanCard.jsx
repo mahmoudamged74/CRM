@@ -28,6 +28,8 @@ export default function PaymentPlanCard({ plan, clientName, onChanged }) {
   const [expanded, setExpanded] = useState(null)
   const [deletingPlan, setDeletingPlan] = useState(false)
   const [deletingPayment, setDeletingPayment] = useState(null)
+  const [adding, setAdding] = useState(false)
+  const [deletingInst, setDeletingInst] = useState(null)
   const s = plan.summary
   const progress = s.totalAmount ? Math.round((s.paidAmount / s.totalAmount) * 100) : 0
 
@@ -48,12 +50,18 @@ export default function PaymentPlanCard({ plan, clientName, onChanged }) {
             · {t('installments.startedOn', { date: formatDate(plan.startDate) })}
           </div>
         </div>
-        {isAdmin && (
-          <Button variant="link" size="sm" className="ms-auto text-danger" onClick={() => setDeletingPlan(true)}>
-            <i className="bi bi-trash3 me-1" />
-            {t('installments.deletePlan')}
+        <div className="ms-auto d-flex align-items-center gap-1">
+          <Button variant="outline-primary" size="sm" onClick={() => setAdding(true)}>
+            <i className="bi bi-plus-lg me-1" />
+            {t('installments.addPayment')}
           </Button>
-        )}
+          {isAdmin && (
+            <Button variant="link" size="sm" className="text-danger" onClick={() => setDeletingPlan(true)}>
+              <i className="bi bi-trash3 me-1" />
+              {t('installments.deletePlan')}
+            </Button>
+          )}
+        </div>
       </Card.Header>
       <Card.Body className="border-bottom">
         <Row className="g-3 mb-3">
@@ -126,7 +134,13 @@ export default function PaymentPlanCard({ plan, clientName, onChanged }) {
                             {t('installments.editInstallment')}
                           </Dropdown.Item>
                         )}
-                        {i.payments.length === 0 && i.status === 'paid' && (
+                        {isAdmin && i.payments.length === 0 && plan.installments.length > 1 && (
+                          <Dropdown.Item className="text-danger" onClick={() => setDeletingInst(i)}>
+                            <i className="bi bi-trash3 me-2" />
+                            {t('installments.deleteInstallment')}
+                          </Dropdown.Item>
+                        )}
+                        {i.payments.length === 0 && i.status === 'paid' && !isAdmin && (
                           <Dropdown.ItemText className="small text-muted-2">{t('common.noActions')}</Dropdown.ItemText>
                         )}
                       </Dropdown.Menu>
@@ -162,6 +176,24 @@ export default function PaymentPlanCard({ plan, clientName, onChanged }) {
 
       <PaymentModal show={!!paying} installment={paying} clientName={clientName} onHide={() => setPaying(null)} onPaid={onChanged} />
       <EditInstallmentModal show={!!editing} installment={editing} onHide={() => setEditing(null)} onSaved={onChanged} />
+      <EditInstallmentModal show={adding} plan={plan} onHide={() => setAdding(false)} onSaved={onChanged} />
+      <ConfirmModal
+        show={!!deletingInst}
+        onHide={() => setDeletingInst(null)}
+        title={t('installments.deleteInstallmentConfirm', {
+          label: deletingInst?.isDownPayment ? t('installments.downPayment') : t('installments.paymentNo', { number: deletingInst?.number }),
+        })}
+        message={deletingInst ? t('installments.deleteInstallmentHint', { amount: formatMoney(deletingInst.amount) }) : null}
+        onConfirm={async () => {
+          try {
+            await installmentsApi.remove(deletingInst.id)
+            toast.success(t('installments.paymentRemoved'))
+            onChanged()
+          } catch (err) {
+            toast.error(getErrorMessage(err))
+          }
+        }}
+      />
       <ConfirmModal
         show={deletingPlan}
         onHide={() => setDeletingPlan(false)}

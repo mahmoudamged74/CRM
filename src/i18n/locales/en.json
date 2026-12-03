@@ -326,7 +326,7 @@
     "recordPayment": "Record payment",
     "confirmPayment": "Confirm payment",
     "paymentRecorded": "Payment recorded",
-    "editInstallment": "Edit installment",
+    "editInstallment": "Edit payment",
     "editAmountHint": "Changing the amount updates the plan total.",
     "showPayments": "Show payments ({{count}})",
     "startedOn": "Started {{date}}",
@@ -405,7 +405,14 @@
     "overBy": "Over the total by",
     "balanced": "Balanced",
     "firstPaymentPaid": "First payment received",
-    "manualPlanLabel": "Custom payments ({{count}})"
+    "manualPlanLabel": "Custom payments ({{count}})",
+    "addPaymentToPlan": "Add a payment to the plan",
+    "addPaymentHint": "The plan total will increase by this amount.",
+    "paymentAdded": "Payment added",
+    "deleteInstallment": "Delete payment",
+    "deleteInstallmentConfirm": "Delete {{label}}?",
+    "deleteInstallmentHint": "The plan total will decrease by {{amount}}.",
+    "paymentRemoved": "Payment deleted"
   },
   "attachments": {
     "dropHere": "Drop a file here or click to browse",
@@ -528,7 +535,9 @@
     "TASK_NOT_PENDING": "This follow-up is already closed",
     "INSTALLMENT_ALREADY_PAID": "This installment is fully paid",
     "CANNOT_DISABLE_SELF": "You can't disable your own account",
-    "SERVER_ERROR": "Server error, please try again"
+    "SERVER_ERROR": "Server error, please try again",
+    "INSTALLMENT_HAS_PAYMENTS": "A payment with recorded amounts can't be deleted",
+    "PLAN_NEEDS_INSTALLMENT": "A plan must keep at least one payment"
   },
   "notFound": {
     "title": "Page not found",

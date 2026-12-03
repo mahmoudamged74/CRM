@@ -44,6 +44,27 @@ function validateManualPlan(b) {
   return errors
 }
 
+/**
+ * After adding / removing / editing installments: total = sum of amounts,
+ * regular installments renumbered 1..N by due date (down payment stays #0).
+ */
+function syncPlan(planId) {
+  const plan = db.plans.find((p) => p.id === planId)
+  if (!plan) return
+  const items = db.installments.filter((i) => i.planId === planId)
+  items
+    .filter((i) => !i.isDownPayment)
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.number - b.number)
+    .forEach((i, idx) => (i.number = idx + 1))
+  plan.totalAmount = round2(items.reduce((s, i) => s + i.amount, 0))
+  plan.installmentsCount = items.filter((i) => !i.isDownPayment).length
+  if (plan.mode === 'manual' && items.length) {
+    const first = items.map((i) => i.dueDate).sort()[0]
+    plan.startDate = first
+    plan.firstDueDate = first
+  }
+}
+
 function addPayment(inst, { amount, paidAt, method, note }, user) {
   const payment = {
     id: uid(),
@@ -226,7 +247,7 @@ export const installmentsHandlers = [
     }),
   ),
 
-  // Edit a single installment (amount / due date). Plan total is recalculated.
+  // Edit a single installment (amount / due date / note). Plan total and numbering are recalculated.
   http.patch(
     `${API}/installments/:id`,
     route(async ({ request, params }) => {
@@ -240,13 +261,63 @@ export const installmentsHandlers = [
       if (Object.keys(errors).length) return validation(errors)
       if (body.amount !== undefined) inst.amount = round2(body.amount)
       if (body.dueDate !== undefined) inst.dueDate = dayjs(body.dueDate).format('YYYY-MM-DD')
-      const plan = db.plans.find((p) => p.id === inst.planId)
-      if (plan) {
-        plan.totalAmount = round2(db.installments.filter((i) => i.planId === plan.id).reduce((s, i) => s + i.amount, 0))
-      }
+      if (body.note !== undefined) inst.note = String(body.note || '').trim()
+      syncPlan(inst.planId)
       persist()
       return ok(serializeInstallment(inst, { withRefs: true }))
     }),
+  ),
+
+  /** Add an installment to an existing plan. Body: { amount, dueDate, note } — plan total increases. */
+  http.post(
+    `${API}/payment-plans/:id/installments`,
+    route(async ({ request, params }) => {
+      const plan = db.plans.find((p) => p.id === params.id)
+      if (!plan) return notFound()
+      const body = await readJson(request)
+      const errors = {}
+      if (!(Number(body.amount) > 0)) errors.amount = 'positive'
+      if (!isDate(body.dueDate)) errors.dueDate = 'invalid_date'
+      if (db.installments.filter((i) => i.planId === plan.id).length >= 120) errors.amount = 'range_1_120'
+      if (Object.keys(errors).length) return validation(errors)
+      const inst = {
+        id: uid(),
+        planId: plan.id,
+        clientId: plan.clientId,
+        number: 0,
+        isDownPayment: false,
+        amount: round2(body.amount),
+        dueDate: dayjs(body.dueDate).format('YYYY-MM-DD'),
+        note: String(body.note || '').trim(),
+        paidAmount: 0,
+      }
+      db.installments.push(inst)
+      syncPlan(plan.id)
+      persist()
+      return created(serializePlan(plan))
+    }),
+  ),
+
+  /** Remove an installment that has no payments (admin). Plan total decreases. */
+  http.delete(
+    `${API}/installments/:id`,
+    route(
+      async ({ params }) => {
+        const inst = db.installments.find((i) => i.id === params.id)
+        if (!inst) return notFound()
+        if (inst.paidAmount > 0 || db.payments.some((p) => p.installmentId === inst.id)) {
+          return fail(409, 'INSTALLMENT_HAS_PAYMENTS', 'Installment has recorded payments')
+        }
+        if (db.installments.filter((i) => i.planId === inst.planId).length <= 1) {
+          return fail(409, 'PLAN_NEEDS_INSTALLMENT', 'A plan must keep at least one installment')
+        }
+        db.installments = db.installments.filter((i) => i.id !== inst.id)
+        syncPlan(inst.planId)
+        persist()
+        return noContent()
+      },
+      { admin: true },
+    ),
   ),
 
   /** Body: { amount, paidAt (YYYY-MM-DD), method, note } — partial payments are allowed */

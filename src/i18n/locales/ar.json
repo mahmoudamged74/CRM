@@ -329,7 +329,7 @@
     "recordPayment": "تسجيل دفعة",
     "confirmPayment": "تأكيد السداد",
     "paymentRecorded": "تم تسجيل الدفعة",
-    "editInstallment": "تعديل القسط",
+    "editInstallment": "تعديل الدفعة",
     "editAmountHint": "تعديل المبلغ سيغيّر إجمالي الخطة.",
     "showPayments": "عرض المدفوعات ({{count}})",
     "startedOn": "بدأت في {{date}}",
@@ -408,7 +408,14 @@
     "overBy": "زيادة عن الإجمالي",
     "balanced": "مطابق",
     "firstPaymentPaid": "تم سداد الدفعة الأولى",
-    "manualPlanLabel": "دفعات مخصصة ({{count}})"
+    "manualPlanLabel": "دفعات مخصصة ({{count}})",
+    "addPaymentToPlan": "إضافة دفعة للخطة",
+    "addPaymentHint": "سيزيد إجمالي الخطة بمقدار هذا المبلغ.",
+    "paymentAdded": "تمت إضافة الدفعة",
+    "deleteInstallment": "حذف الدفعة",
+    "deleteInstallmentConfirm": "هل تريد حذف {{label}}؟",
+    "deleteInstallmentHint": "سيقل إجمالي الخطة بمقدار {{amount}}.",
+    "paymentRemoved": "تم حذف الدفعة"
   },
   "attachments": {
     "dropHere": "اسحب الملف إلى هنا أو اضغط للاختيار",
@@ -531,7 +538,9 @@
     "TASK_NOT_PENDING": "تم إغلاق هذه المتابعة مسبقاً",
     "INSTALLMENT_ALREADY_PAID": "هذا القسط مدفوع بالكامل",
     "CANNOT_DISABLE_SELF": "لا يمكنك إيقاف حسابك",
-    "SERVER_ERROR": "خطأ في الخادم، يرجى المحاولة مرة أخرى"
+    "SERVER_ERROR": "خطأ في الخادم، يرجى المحاولة مرة أخرى",
+    "INSTALLMENT_HAS_PAYMENTS": "لا يمكن حذف دفعة تم سداد مبلغ منها",
+    "PLAN_NEEDS_INSTALLMENT": "يجب أن تحتوي الخطة على دفعة واحدة على الأقل"
   },
   "notFound": {
     "title": "الصفحة غير موجودة",
