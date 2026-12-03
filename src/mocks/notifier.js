@@ -10,7 +10,11 @@ import { installmentStatus, round2 } from '@/utils/installments'
 const TASK_SOON_MINUTES = 60
 const INSTALLMENT_SOON_DAYS = 3
 
+const isActiveUser = (id) => db.users.some((u) => u.id === id && u.isActive)
+
 function push(userId, type, refId, data, link) {
+  // never notify a disabled (or unknown) user — they can't sign in to read it
+  if (!isActiveUser(userId)) return false
   const key = `${type}:${refId}:${userId}`
   if (db.notificationKeys.includes(key)) return false
   db.notificationKeys.push(key)
@@ -31,6 +35,16 @@ export function notifyTaskAssigned(task, byUser) {
     `/clients/${task.clientId}?tab=tasks`,
   )
   persist()
+}
+
+/**
+ * Remove notifications that point to deleted records, e.g.
+ *   removeNotifications({ taskIds: [id] })  /  removeNotifications({ installmentIds: [...] })
+ */
+export function removeNotifications({ taskIds = [], installmentIds = [] }) {
+  const tasks = new Set(taskIds)
+  const insts = new Set(installmentIds)
+  db.notifications = db.notifications.filter((n) => !tasks.has(n.data?.taskId) && !insts.has(n.data?.installmentId))
 }
 
 export function runScheduler() {

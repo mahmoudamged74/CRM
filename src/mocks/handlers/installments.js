@@ -7,6 +7,7 @@ import {
 } from '../utils'
 import { PLAN_FREQUENCIES, PAYMENT_METHODS } from '@/utils/constants'
 import { generateSchedule, installmentStatus, round2 } from '@/utils/installments'
+import { removeNotifications } from '../notifier'
 
 function validatePlan(b) {
   const errors = {}
@@ -210,6 +211,7 @@ export const installmentsHandlers = [
         const idx = db.plans.findIndex((p) => p.id === params.id)
         if (idx === -1) return notFound()
         db.plans.splice(idx, 1)
+        removeNotifications({ installmentIds: db.installments.filter((i) => i.planId === params.id).map((i) => i.id) })
         db.installments = db.installments.filter((i) => i.planId !== params.id)
         db.payments = db.payments.filter((p) => p.planId !== params.id)
         persist()
@@ -312,6 +314,7 @@ export const installmentsHandlers = [
           return fail(409, 'PLAN_NEEDS_INSTALLMENT', 'A plan must keep at least one installment')
         }
         db.installments = db.installments.filter((i) => i.id !== inst.id)
+        removeNotifications({ installmentIds: [inst.id] })
         syncPlan(inst.planId)
         persist()
         return noContent()

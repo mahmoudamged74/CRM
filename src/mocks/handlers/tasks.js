@@ -6,7 +6,7 @@ import {
   paginate, serializeTask, serializeNote, resolveAssignee,
 } from '../utils'
 import { TASK_TYPES, NOTE_TYPES } from '@/utils/constants'
-import { notifyTaskAssigned } from '../notifier'
+import { notifyTaskAssigned, removeNotifications } from '../notifier'
 
 export function validateTask(body, partial = false) {
   const errors = partial ? {} : required(body, ['clientId', 'title', 'type', 'dueAt'])
@@ -222,7 +222,8 @@ export const tasksHandlers = [
       async ({ params }) => {
         const idx = db.tasks.findIndex((t) => t.id === params.id)
         if (idx === -1) return notFound()
-        db.tasks.splice(idx, 1)
+        const [removed] = db.tasks.splice(idx, 1)
+        removeNotifications({ taskIds: [removed.id] })
         persist()
         return noContent()
       },
