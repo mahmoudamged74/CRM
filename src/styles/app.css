@@ -2306,3 +2306,124 @@ html::-webkit-scrollbar-thumb {
     height: 2.15rem;
   }
 }
+
+/* ---------- Manual payments editor ---------- */
+.mp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: #fafcfb;
+  transition: border-color 0.15s, background 0.15s;
+}
+.mp-row:focus-within {
+  border-color: #b9d9d4;
+  background: #fff;
+}
+.mp-row.paid {
+  border-color: #b7e0c4;
+  background: #f3fbf5;
+}
+.mp-index {
+  width: 1.9rem;
+  height: 1.9rem;
+  flex-shrink: 0;
+  border-radius: 0.6rem;
+  background: var(--brand-50);
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+.mp-row.paid .mp-index {
+  background: #2f9e44;
+  color: #fff;
+}
+.mp-fields {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+@media (min-width: 768px) {
+  .mp-fields {
+    grid-template-columns: 9.5rem 13rem 1fr;
+    align-items: start;
+  }
+}
+.mp-fields .dp-toggle {
+  min-height: calc(1.5em + 0.5rem + 2px);
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.875rem;
+}
+.mp-remove {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: #c0392b;
+  margin-top: 0.05rem;
+  transition: background 0.12s;
+}
+.mp-remove:hover:not(:disabled) {
+  background: #fdecea;
+}
+.mp-remove:disabled {
+  color: #c9d2d0;
+}
+.mp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+.mp-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.85rem;
+  background: #f5f8f7;
+  border: 1px solid var(--line);
+}
+.mp-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.mp-summary strong {
+  font-size: 0.95rem;
+}
+.mp-summary.ok {
+  background: #f0faf3;
+  border-color: #b7e0c4;
+}
+.mp-summary.ok .mp-diff strong {
+  color: #2b8a3e;
+}
+.mp-summary.under .mp-diff strong {
+  color: #b7791f;
+}
+.mp-summary.over {
+  background: #fff5f5;
+  border-color: #f5c2c0;
+}
+.mp-summary.over .mp-diff strong {
+  color: #c0392b;
+}

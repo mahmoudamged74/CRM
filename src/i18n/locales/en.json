@@ -386,7 +386,26 @@
       "upcoming": "No upcoming installments",
       "overdue": "No overdue installments 👏",
       "paid": "No paid installments"
-    }
+    },
+    "modes": {
+      "auto": "Automatic installments",
+      "manual": "Custom payments"
+    },
+    "modeHints": {
+      "auto": "Set the total, down payment and number of installments — the schedule is generated for you.",
+      "manual": "Add each payment with its amount and date, exactly as agreed with the client."
+    },
+    "paymentsList": "Payments",
+    "paymentNo": "Payment {{number}}",
+    "paymentNotePlaceholder": "Note (optional) — e.g. on handover",
+    "addPayment": "Add payment",
+    "addRemaining": "Add the remaining ({{amount}}) as a payment",
+    "paymentsSum": "Payments total",
+    "difference": "Left to schedule",
+    "overBy": "Over the total by",
+    "balanced": "Balanced",
+    "firstPaymentPaid": "First payment received",
+    "manualPlanLabel": "Custom payments ({{count}})"
   },
   "attachments": {
     "dropHere": "Drop a file here or click to browse",
@@ -486,7 +505,9 @@
     "password_mismatch": "Passwords don't match",
     "contact_name_required": "Contact person name is required",
     "unsupported_type": "Unsupported file type",
-    "cannot_change_own_role": "You can't change your own role"
+    "cannot_change_own_role": "You can't change your own role",
+    "sum_mismatch": "The payments must add up to the total amount",
+    "min_one_payment": "Add at least one payment"
   },
   "errors": {
     "title": "Something went wrong",

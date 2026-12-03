@@ -389,7 +389,26 @@
       "upcoming": "لا توجد أقساط قادمة",
       "overdue": "لا توجد أقساط متأخرة 👏",
       "paid": "لا توجد أقساط مدفوعة"
-    }
+    },
+    "modes": {
+      "auto": "تقسيط تلقائي",
+      "manual": "دفعات مخصصة"
+    },
+    "modeHints": {
+      "auto": "حدّد الإجمالي والمقدم وعدد الأقساط، وسيتم توليد الجدول تلقائياً.",
+      "manual": "أضف كل دفعة بمبلغها وتاريخها كما تم الاتفاق مع العميل."
+    },
+    "paymentsList": "الدفعات",
+    "paymentNo": "الدفعة {{number}}",
+    "paymentNotePlaceholder": "ملاحظة (اختياري) — مثال: عند الاستلام",
+    "addPayment": "إضافة دفعة",
+    "addRemaining": "إضافة المتبقي ({{amount}}) كدفعة",
+    "paymentsSum": "مجموع الدفعات",
+    "difference": "المتبقي للتوزيع",
+    "overBy": "زيادة عن الإجمالي",
+    "balanced": "مطابق",
+    "firstPaymentPaid": "تم سداد الدفعة الأولى",
+    "manualPlanLabel": "دفعات مخصصة ({{count}})"
   },
   "attachments": {
     "dropHere": "اسحب الملف إلى هنا أو اضغط للاختيار",
@@ -489,7 +508,9 @@
     "password_mismatch": "كلمتا المرور غير متطابقتين",
     "contact_name_required": "اسم شخص التواصل مطلوب",
     "unsupported_type": "نوع الملف غير مدعوم",
-    "cannot_change_own_role": "لا يمكنك تغيير صلاحية حسابك"
+    "cannot_change_own_role": "لا يمكنك تغيير صلاحية حسابك",
+    "sum_mismatch": "مجموع الدفعات يجب أن يساوي المبلغ الإجمالي",
+    "min_one_payment": "أضف دفعة واحدة على الأقل"
   },
   "errors": {
     "title": "حدثت مشكلة",

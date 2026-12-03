@@ -148,6 +148,7 @@ export function serializeInstallment(i, { withRefs = false } = {}) {
   const paidAmount = round2(i.paidAmount)
   const out = {
     ...i,
+    note: i.note || '',
     paidAmount,
     remainingAmount: round2(i.amount - paidAmount),
     status: installmentStatus(i),
@@ -188,6 +189,7 @@ export function serializePlan(plan) {
     .map((i) => serializeInstallment(i))
   return {
     ...rest,
+    mode: plan.mode || 'auto', // plans created before custom payments existed are automatic
     createdBy: userRef(createdById),
     installments,
     summary: planSummary(plan),

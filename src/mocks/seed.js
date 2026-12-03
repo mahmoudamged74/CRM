@@ -321,6 +321,39 @@ export function buildSeed() {
     firstDueDate: t.add(2, 'day').format('YYYY-MM-DD'),
   })
 
+  // custom payments (mode "manual"): amounts and dates agreed with the client
+  {
+    const plan = {
+      id: id(),
+      clientId: c8.id,
+      mode: 'manual',
+      title: 'مشروع تطوير نظام داخلي',
+      totalAmount: 50000,
+      downPayment: 0,
+      installmentsCount: 3,
+      frequency: null,
+      startDate: t.subtract(6, 'day').format('YYYY-MM-DD'),
+      firstDueDate: t.subtract(6, 'day').format('YYYY-MM-DD'),
+      currency: 'SAR',
+      notes: 'الدفعات حسب مراحل التسليم',
+      createdById: admin.id,
+      createdAt: iso(t.subtract(6, 'day')),
+    }
+    plans.push(plan)
+    const rows = [
+      { amount: 25000, dueDate: t.subtract(6, 'day').format('YYYY-MM-DD'), note: 'عند توقيع العقد', paid: true },
+      { amount: 15000, dueDate: t.add(20, 'day').format('YYYY-MM-DD'), note: 'بعد تسليم المرحلة الأولى' },
+      { amount: 10000, dueDate: t.add(50, 'day').format('YYYY-MM-DD'), note: 'عند التسليم النهائي' },
+    ]
+    rows.forEach((r, i) => {
+      const inst = { id: id(), planId: plan.id, clientId: c8.id, number: i + 1, isDownPayment: false, amount: r.amount, dueDate: r.dueDate, note: r.note, paidAmount: r.paid ? r.amount : 0 }
+      installments.push(inst)
+      if (r.paid) {
+        payments.push({ id: id(), installmentId: inst.id, planId: plan.id, clientId: c8.id, amount: r.amount, paidAt: r.dueDate, method: 'bank_transfer', note: '', createdById: admin.id, createdAt: dayjs(r.dueDate).toISOString() })
+      }
+    })
+  }
+
   return {
     users,
     sessions: {},

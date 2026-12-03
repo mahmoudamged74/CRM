@@ -382,6 +382,34 @@ Must:
 }
 ```
 Validation: `title` required, `totalAmount > 0`, `0 ≤ downPayment ≤ totalAmount`, dates valid. → `201 PaymentPlan`
+
+The body above is the **automatic** mode (`"mode": "auto"`, which is the default when `mode` is missing).
+
+#### Custom payments — `"mode": "manual"`
+The user lists every payment exactly as agreed with the client (e.g. 25,000 on signing, 15,000 after phase 1, 10,000 on delivery):
+```json
+{
+  "mode": "manual",
+  "title": "مشروع تطوير نظام داخلي",
+  "totalAmount": 50000,
+  "payments": [
+    { "amount": 25000, "dueDate": "2026-11-26", "note": "عند توقيع العقد" },
+    { "amount": 15000, "dueDate": "2026-12-22", "note": "بعد تسليم المرحلة الأولى" },
+    { "amount": 10000, "dueDate": "2027-01-21", "note": "" }
+  ],
+  "firstPaymentPaid": true,          // record a payment for payment #1 (paidAt = its due date, or today if in the future)
+  "firstPaymentMethod": "bank_transfer",
+  "notes": ""
+}
+```
+Rules:
+- `payments`: 1–120 items. Each `amount > 0` (`payments.<i>.amount: positive`) and `dueDate` valid (`payments.<i>.dueDate: invalid_date`).
+- The sum of the payments must equal `totalAmount` (to 2 decimals), else `payments: sum_mismatch`. An empty list gives `payments: min_one_payment`.
+- Store them as installments sorted by `dueDate`, numbered 1..N, with `isDownPayment: false` and the row's `note`.
+- The plan is stored with `mode: "manual"`, `frequency: null`, `downPayment: 0`, `installmentsCount: N`, and `startDate` = `firstDueDate` = the earliest due date.
+- Everything else (payments against an installment, status, notifications, calendar, `/installments`) works exactly as in the automatic mode.
+
+`PaymentPlan` responses include `"mode": "auto" | "manual"`, and each installment includes `"note"` (an empty string when none).
 ### `PATCH /payment-plans/:id` — only `{ title, notes }` → `PaymentPlan`
 ### `DELETE /payment-plans/:id` — **admin** — deletes its installments and payments → `204`
 

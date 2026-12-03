@@ -37,7 +37,15 @@ export default function PaymentPlanCard({ plan, clientName, onChanged }) {
         <div className="min-w-0">
           <div className="fw-semibold">{plan.title}</div>
           <div className="small text-muted-2 fw-normal">
-            {t(`installments.frequencies.${plan.frequency}`)} · {t('installments.startedOn', { date: formatDate(plan.startDate) })}
+            {plan.mode === 'manual' ? (
+              <>
+                <i className="bi bi-list-check me-1" />
+                {t('installments.manualPlanLabel', { count: plan.installments.length })}
+              </>
+            ) : (
+              t(`installments.frequencies.${plan.frequency}`)
+            )}{' '}
+            · {t('installments.startedOn', { date: formatDate(plan.startDate) })}
           </div>
         </div>
         {isAdmin && (
@@ -83,7 +91,10 @@ export default function PaymentPlanCard({ plan, clientName, onChanged }) {
             {plan.installments.map((i) => (
               <Fragment key={i.id}>
                 <tr>
-                  <td className="text-nowrap">{i.isDownPayment ? t('installments.downPayment') : i.number}</td>
+                  <td>
+                    <span className="text-nowrap">{i.isDownPayment ? t('installments.downPayment') : i.number}</span>
+                    {i.note && <div className="small text-muted-2 text-truncate" style={{ maxWidth: '9rem' }}>{i.note}</div>}
+                  </td>
                   <td className="text-nowrap">{formatDate(i.dueDate)}</td>
                   <td className="text-nowrap">{formatMoney(i.amount)}</td>
                   <td className="text-nowrap d-none d-md-table-cell">{formatMoney(i.paidAmount)}</td>

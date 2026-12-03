@@ -25,6 +25,25 @@ function validatePlan(b) {
   return errors
 }
 
+/** mode = "manual": the user lists every payment (amount + due date); their sum must equal the total */
+function validateManualPlan(b) {
+  const errors = {}
+  const total = Number(b.totalAmount)
+  if (isBlank(b.title)) errors.title = 'required'
+  if (!(total > 0)) errors.totalAmount = 'positive'
+  const payments = Array.isArray(b.payments) ? b.payments : []
+  if (!payments.length) errors.payments = 'min_one_payment'
+  if (payments.length > 120) errors.payments = 'range_1_120'
+  payments.forEach((p, i) => {
+    if (!(Number(p.amount) > 0)) errors[`payments.${i}.amount`] = 'positive'
+    if (!isDate(p.dueDate)) errors[`payments.${i}.dueDate`] = 'invalid_date'
+  })
+  const sum = round2(payments.reduce((s, p) => s + (Number(p.amount) || 0), 0))
+  if (payments.length && total > 0 && sum !== round2(total)) errors.payments = 'sum_mismatch'
+  if (b.firstPaymentPaid && b.firstPaymentMethod && !PAYMENT_METHODS.includes(b.firstPaymentMethod)) errors.firstPaymentMethod = 'invalid'
+  return errors
+}
+
 function addPayment(inst, { amount, paidAt, method, note }, user) {
   const payment = {
     id: uid(),
@@ -79,10 +98,49 @@ export const installmentsHandlers = [
       const client = db.clients.find((c) => c.id === params.id)
       if (!client) return notFound()
       const body = await readJson(request)
+
+      // ---------- custom payments ----------
+      if (body.mode === 'manual') {
+        const errors = validateManualPlan(body)
+        if (Object.keys(errors).length) return validation(errors)
+        const rows = body.payments
+          .map((p) => ({ amount: round2(p.amount), dueDate: dayjs(p.dueDate).format('YYYY-MM-DD'), note: String(p.note || '').trim() }))
+          .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+        const plan = {
+          id: uid(),
+          clientId: client.id,
+          mode: 'manual',
+          title: String(body.title).trim(),
+          totalAmount: round2(body.totalAmount),
+          downPayment: 0,
+          installmentsCount: rows.length,
+          frequency: null,
+          startDate: rows[0].dueDate,
+          firstDueDate: rows[0].dueDate,
+          currency: 'SAR',
+          notes: String(body.notes || '').trim(),
+          createdById: user.id,
+          createdAt: now(),
+        }
+        db.plans.push(plan)
+        rows.forEach((row, i) => {
+          const inst = { id: uid(), planId: plan.id, clientId: client.id, number: i + 1, isDownPayment: false, ...row, paidAmount: 0 }
+          db.installments.push(inst)
+          if (i === 0 && body.firstPaymentPaid) {
+            const paidAt = dayjs(row.dueDate).isAfter(dayjs(), 'day') ? dayjs() : dayjs(row.dueDate)
+            addPayment(inst, { amount: row.amount, paidAt, method: body.firstPaymentMethod || 'cash' }, user)
+          }
+        })
+        persist()
+        return created(serializePlan(plan))
+      }
+
+      // ---------- automatic schedule ----------
       const errors = validatePlan(body)
       if (Object.keys(errors).length) return validation(errors)
 
       const plan = {
+        mode: 'auto',
         id: uid(),
         clientId: client.id,
         title: String(body.title).trim(),

@@ -7,8 +7,9 @@ import { buildSeed } from './seed'
 import { uuid } from '@/utils/id'
 
 // bump the version when the seed data changes → browsers reload fresh demo data
-const KEY = 'wasl_mock_db_v2'
-localStorage.removeItem('wasl_mock_db_v1')
+const KEY = 'wasl_mock_db_v3'
+const OLD_KEYS = ['wasl_mock_db_v1', 'wasl_mock_db_v2']
+OLD_KEYS.forEach((k) => localStorage.removeItem(k))
 
 function load() {
   try {
