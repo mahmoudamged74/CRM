@@ -1,4 +1,4 @@
-# CRM
+# Expavio CRM
 
 A CRM for managing clients (individuals and companies), interaction notes, follow-ups with reminders,
 a calendar, simple installment plans and attachments. Arabic (RTL, default) and English.

@@ -1,4 +1,4 @@
-# CRM — API Contract (v1.1)
+# Expavio CRM — API Contract (v1.1)
 
 This document lists **every endpoint the frontend calls**, with the exact request and response shapes,
 validation rules, error codes, permissions and background jobs the backend must implement.

@@ -74,7 +74,7 @@ export default function LoginPage() {
             </div>
           ))}
         </div>
-        <div className="small" style={{ color: '#8fb3ae' }}>
+        <div className="small" style={{ color: 'var(--sidebar-muted)' }}>
           © {new Date().getFullYear()} {t('app.name')}
         </div>
       </aside>
