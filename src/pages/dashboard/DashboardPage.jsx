@@ -92,8 +92,8 @@ export default function DashboardPage() {
             <StatCard
               to="/follow-ups?scope=today"
               icon="calendar-check"
-              color="#0f6e66"
-              bg="#e3f2f0"
+              color="#0a1838"
+              bg="#eef1f8"
               value={formatNumber(d.counts.todayTasks)}
               label={t('dashboard.todayTasks')}
             />

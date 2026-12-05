@@ -24,7 +24,7 @@ import CompleteTaskModal from '@/components/tasks/CompleteTaskModal'
 import PaymentModal from '@/components/installments/PaymentModal'
 
 const COLORS = {
-  task: '#0f6e66',
+  task: '#2c56c6',
   taskPayment: '#b7791f',
   taskOverdue: '#c0392b',
   taskDone: '#9aa8a5',
