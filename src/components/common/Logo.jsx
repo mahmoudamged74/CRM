@@ -6,7 +6,7 @@ const rem = (px) => `${px / 16}rem`
 
 /**
  * Expavio mark (icon only, without the wordmark) on a navy rounded square.
- * Source: expavio.co logo. Keep in sync with public/favicon.svg.
+ * Source: expavio.co logo. Keep in sync with public/icons/* (favicon).
  */
 export function LogoMark({ size = 34 }) {
   return (
